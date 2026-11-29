@@ -4,7 +4,7 @@
 
 Marble Madness plays its music and sound effects on a separate computer: a 6502 processor with two sound chips and about 26 KB of program and data. The game's main 68010 never touches a note. It sends one-byte commands such as "marble landed" or "start the Aerial tune", and the 6502 does the rest.
 
-This paper explains how that sound program works, from the program itself. It is a companion to *Inside Marble Madness: How the 1984 Arcade Game Works*, which covers the game side and how the sound commands fit into play.
+This paper explains how that sound program works, from the program itself. It is a companion to [Inside Marble Madness: How the 1984 Arcade Game Works](how-the-arcade-game-works.md), which covers the game side and how the sound commands fit into play.
 
 The design is small and tidy. Two interrupts split the work: one takes commands from the game, the other is the music's clock. A handful of tables decide what every command does, a little music language with notes and 41 instructions drives the songs, and 54 instrument definitions give the FM chip its sounds. Addresses in the text (such as `$92D5`) are locations in the sound program, so each claim can be checked against the ROMs.
 
@@ -191,4 +191,4 @@ The annotations (names, comments and structure layouts, no ROM data) are publish
 
 - The Marble Madness arcade ROM set (MAME set `marble`); sound program ROMs 136033.421 and 136033.422.
 - [MAME](https://www.mamedev.org/), used to run, record and debug the original.
-- *Inside Marble Madness: How the 1984 Arcade Game Works*, the companion paper on the game program.
+- [Inside Marble Madness: How the 1984 Arcade Game Works](how-the-arcade-game-works.md), the companion paper on the game program.

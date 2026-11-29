@@ -292,6 +292,10 @@ A crucial implementation detail: the C currently uses expressions such as `pMVar
 
 `raster_primitive()` at `0x01AD54` consumes eight-byte floor-height primitives, with the protected ROM bank selected by the surrounding setup logic. `classify_cell()` at `0x01AA38` recognises common flat and sloped arrangements of the four corners. The design avoids representing every floor point as a bulky separate polygon.
 
+![Top of the Beginner Race: the collision map as stored (left) and the same heights drawn as solid blocks (right)](images/collision_map.png)
+
+*The top of the Beginner Race as `build_collision()` rebuilds it, drawn from the height data alone. Left: one diamond per cell, coloured from low (blue) to high (yellow), special cells in red. Right: the same numbers drawn as solid blocks. More pictures, including how the marble is hidden behind walls, are in the companion paper [How the 1984 Arcade Game Works](how-the-arcade-game-works.md).*
+
 #### Why this is clever
 
 The same course data can support both the look of the landscape and its physical interpretation. Encoding compact height/terrain information also saves ROM and RAM on a mid-1980s arcade machine. The code trades a little decoding work for much smaller data structures.
